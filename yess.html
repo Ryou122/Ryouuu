@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YESS ❤️</title>
+  <style>
+    :root {
+      --bg1: #ff9a9e;
+      --bg2: #fad0c4;
+      --card-bg: rgba(255, 255, 255, 0.25);
+      --card-border: rgba(255, 255, 255, 0.5);
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    .yes-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 40px 60px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      animation: popIn 0.8s ease forwards, glowPulse 2s ease-in-out infinite;
+    }
+
+    h1 {
+      color: white;
+      font-size: 3rem;
+      margin: 0;
+      text-shadow: 2px 4px 8px rgba(0,0,0,0.4);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.6); }
+      50% { box-shadow: 0 0 40px rgba(255,255,255,0.9); }
+    }
+
+    .gif {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 12px;
+      opacity: 0;
+      animation: appear 0.8s ease forwards, floaty 6s ease-in-out infinite;
+    }
+
+    @keyframes appear {
+      from { transform: scale(0.3) rotate(10deg); opacity: 0; }
+      to { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="yes-card">
+    <h1>You chose YESSS!!!!! 💖</h1>
+    <img class="begging-pussy" 
+            src="https://media.tenor.com/LKowL-LdjRIAAAAi/cosytales-cute.gif" 
+            alt="Love me please!" width="100" height="90">
+  </div>
+  <audio id="bgMusic" autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    const gifs = [
+      "https://media1.tenor.com/m/hzGkYozlYOkAAAAC/couple-couple-hug.gif",
+      "https://media1.tenor.com/m/YGxMk-aOLW4AAAAC/good-night.gif",
+      "https://media1.tenor.com/m/C3DMYj9ACsgAAAAC/holiday-classics-elf.gif",
+      "https://media.tenor.com/3-9gRpsn0voAAAAi/dance-emoji.gif",
+      "https://media.tenor.com/VhCWjJwTXNAAAAAi/happy-happy-happy.gif",
+      "https://media1.tenor.com/m/6xwjsmMIAIoAAAAd/happy-happy-dog.gif",
+      "https://media1.tenor.com/m/geiW5jsWmPkAAAAd/trampoline-fitness.gif",
+      "https://media1.tenor.com/m/YYNZp645sVcAAAAC/so-cute.gif",
+    ];
+
+    function spawnGif() {
+      const img = document.createElement("img");
+      img.src = gifs[Math.floor(Math.random() * gifs.length)];
+      img.classList.add("gif");
+
+      const x = Math.random() * window.innerWidth * 0.95;
+      const y = Math.random() * window.innerHeight * 0.95;
+      img.style.left = `${x}px`;
+      img.style.top = `${y}px`;
+
+      document.body.appendChild(img);
+
+      setTimeout(() => {
+        img.style.transition = "opacity 1s ease";
+        img.style.opacity = 0;
+        setTimeout(() => img.remove(), 3000);
+      }, 3500);
+    }
+
+    setInterval(spawnGif, 800);
+  </script>
+</body>
+</html>

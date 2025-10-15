@@ -1,0 +1,91 @@
+:root {
+  --bg1: #6b6b91;
+  --bg2: #c76a94;
+  --oten: #f7f7fb;
+  --ambot: #ffd166;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: sans-serif;
+
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  color: var(--oten);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: min(920px, 94vw);
+
+  background-color: var(--bg2);
+
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(71, 28, 28, 0.35);
+  padding: 28px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+
+}
+
+.begging-pussy {
+  height: auto;
+  border-radius: 10px;
+  margin: 8px auto 20px;
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(71, 28, 28, 0.35);
+}
+
+h1 {
+  color: black;
+  margin: 6px 0 4px;
+  font-size: 32px;
+}
+
+.buttons {
+  display: flex;
+  gap: 18px;
+
+  justify-content: center;
+  align-items: center;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  width: 160px;
+  height: 64px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.btn.yes {
+  background: linear-gradient(90deg, #ccbabd, #38a53d);
+  border: 1px solid rgba(71, 28, 28, 0.35);
+  color: white;
+}
+
+
+.btn.no {
+  background: linear-gradient(70deg, #ccbabd, #e02020);
+  border: 1px solid rgba(71, 28, 28, 0.35);
+}
+
+
+
+.btn.no.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.01);
+}
